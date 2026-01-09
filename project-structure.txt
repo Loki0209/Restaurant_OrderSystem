@@ -1,0 +1,58 @@
+Restaurant Ordering System - Project Structure
+==============================================
+
+Root Directory: d:\project\Restrauntorder
+
+Structure:
+├── cmd/
+│   └── server/
+│       └── main.go              # Application entry point with Gin router setup
+├── config/
+│   └── config.go                # Environment variable configuration loader
+├── pkg/
+│   └── database/
+│       └── mongo.go             # MongoDB connection and utility functions
+├── internal/                    # (Reserved for future private application code)
+├── .env                         # Local environment variables (not committed)
+├── .env.example                 # Environment variables template
+├── .gitignore                   # Git ignore rules
+├── go.mod                       # Go module dependencies
+├── go.sum                       # Go module checksums
+├── Makefile                     # Build and run commands
+└── README.md                    # Project documentation
+
+Key Files Created:
+==================
+
+1. config/config.go
+   - LoadConfig() - Loads environment variables using godotenv
+   - Validates required configuration (MONGO_URI, JWT_SECRET)
+   - Exports AppConfig with all required settings
+
+2. pkg/database/mongo.go
+   - InitMongoDB(mongoURI) - Initializes MongoDB connection
+   - GetCollection(collectionName) - Returns a collection instance
+   - DisconnectMongoDB() - Gracefully closes database connection
+   - Includes connection health checks and error handling
+
+3. cmd/server/main.go
+   - Initializes configuration and database
+   - Sets up Gin router with health check endpoint
+   - Implements graceful shutdown on SIGTERM/SIGINT
+   - Health check route: GET /health
+
+Environment Variables Required:
+===============================
+- MONGO_URI     (required)
+- JWT_SECRET    (required)
+- TWILIO_SID    (optional)
+- TWILIO_TOKEN  (optional)
+- REDIS_URL     (optional)
+- PORT          (default: 8080)
+
+Next Steps:
+===========
+1. Start MongoDB locally or use MongoDB Atlas
+2. Update .env with your MongoDB connection string
+3. Run: go run cmd/server/main.go
+4. Test health endpoint: curl http://localhost:8080/health
